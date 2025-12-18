@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Robux VIP Shop | Instant Delivery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF4757;
+            --secondary: #1E90FF;
+            --accent: #FFD700;
+            --dark: #0D1B2A;
+            --darker: #070F1C;
+            --card-bg: #162447;
+            --gradient: linear-gradient(135deg, #FF4757, #FF6B81, #1E90FF);
+            --gradient-gold: linear-gradient(135deg, #FFD700, #FFA500, #FF6347);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --glow: 0 0 30px rgba(30, 144, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--darker);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 71, 87, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(30, 144, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s infinite alternate;
+        }
+
+        @keyframes bgMove {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(1deg); }
+        }
+
+        /* Header */
+        .header {
+            background: rgba(13, 27, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 25px 0;
+            border-bottom: 2px solid rgba(30, 144, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Packages */
+        .packages-section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: var(--glow);
+        }
+
+        .package-card.vip {
+            background: linear-gradient(145deg, #1a1a2e, #16213e);
+            border: 2px solid var(--accent);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gradient-gold);
+            color: black;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .package-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .package-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .package-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .package-price span {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .robux-amount {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(30, 144, 255, 0.1);
+            border-radius: 15px;
+            border: 2px solid rgba(30, 144, 255, 0.3);
+        }
+
+        .package-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .package-features li {
+            padding: 10px 0;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            padding-left: 30px;
+            text-align: left;
+        }
+
+        .package-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Order Form */
+        .order-section {
+            padding: 100px 20px;
+            background: rgba(13, 27, 42, 0.8);
+        }
+
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(22, 36, 71, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            border: 2px solid rgba(30, 144, 255, 0.3);
+            box-shadow: var(--shadow);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header h3 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .selected-package {
+            background: rgba(30, 144, 255, 0.1);
+            border: 2px solid var(--secondary);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .selected-package h4 {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--secondary);
+            background: rgba(30, 144, 255, 0.05);
+            box-shadow: 0 0 20px rgba(30, 144, 255, 0.2);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-method:hover, .payment-method.active {
+            border-color: var(--secondary);
+            background: rgba(30, 144, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .method-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .delivery-timer {
+            background: rgba(255, 71, 87, 0.1);
+            border: 2px solid rgba(255, 71, 87, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+
+        .warning-box {
+            background: rgba(255, 165, 0, 0.1);
+            border: 2px solid rgba(255, 165, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px 0;
+            color: var(--accent);
+        }
+
+        .warning-box i {
+            margin-right: 10px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00D4AA, #00B894);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 30px;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #00B894, #00997B);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 180, 148, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(7, 15, 28, 0.95);
+            padding: 60px 20px;
+            border-top: 2px solid rgba(30, 144, 255, 0.3);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #162447, #1a1a2e);
+            border-radius: 25px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .modal-message {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 3.5rem; }
+            .packages-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-grid { grid-template-columns: 1fr; }
+            .nav { flex-direction: column; gap: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .packages-grid { grid-template-columns: 1fr; }
+            .cta-buttons { flex-direction: column; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">ROBUX<span>VIP</span></div>
+                <div class="nav-stats">
+                    <div class="stat">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Support</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">⚡</div>
+                        <div class="stat-label">Instant</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">🔒</div>
+                        <div class="stat-label">Secure</div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ROBUX VIP SHOP</h1>
+                <p>Nhận Robux ngay lập tức với tỷ lệ tốt nhất. Giao dịch an toàn, bảo mật và tự động hoàn toàn.</p>
+                
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="scrollToPackages()">
+                        <i class="fas fa-gem"></i> MUA NGAY
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-question-circle"></i> HƯỚNG DẪN
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="packages-section" id="packages">
+        <div class="container">
+            <h2 class="section-title">GÓI ROBUX VIP</h2>
+            
+            <div class="packages-grid">
+                <!-- 20K Package -->
+                <div class="package-card" onclick="selectPackage(20000, 2000, 'Basic')">
+                    <div class="package-icon">💰</div>
+                    <h3 class="package-title">Basic</h3>
+                    <div class="package-price">20.000<span> VND</span></div>
+                    <div class="robux-amount">2.000 Robux</div>
+                    <ul class="package-features">
+                        <li>Thời gian chờ: 10 phút</li>
+                        <li>Chờ 30 ngày để mua tiếp</li>
+                        <li>Email xác minh cần thiết</li>
+                        <li>Hỗ trợ cơ bản</li>
+                    </ul>
+                    <button class="buy-btn">CHỌN GÓI</button>
+                </div>
+
+                <!-- 50K Package -->
+                <div class="package-card" onclick="selectPackage(50000, 5500, 'Silver')">
+                    <div class="package-icon">💎</div>
+                    <h3 class="package-title">Silver</h3>
+                    <div class="package-price">50.000<span> VND</span></div>
+                    <div class="robux-amount">5.500 Robux</div>
+                    <ul class="package-features">
+                        <li>Thời gian chờ: 8 phút</li>
+                        <li>Chờ 21 ngày để mua tiếp</li>
+                        <li>+500 Robux bonus</li>
+                        <li>Hỗ trợ ưu tiên</li>
+                        <li>Anti-ban cơ bản</li>
+                    </ul>
+                    <button class="buy-btn">CHỌN GÓI</button>
+                </div>
+
+                <!-- 100K Package (VIP) -->
+                <div class="package-card vip" onclick="selectPackage(100000, 12000, 'Gold')">
+                    <div class="package-badge">VIP</div>
+                    <div class="package-icon">👑</div>
+                    <h3 class="package-title">Gold VIP</h3>
+                    <div class="package-price">100.000<span> VND</span></div>
+                    <div class="robux-amount">12.000 Robux</div>
+                    <ul class="package-features">
+                        <li>Thời gian chờ: 5 phút</li>
+                        <li>Chờ 14 ngày để mua tiếp</li>
+                        <li>+2.000 Robux bonus</li>
+                        <li>Hỗ trợ VIP 24/7</li>
+                        <li>Anti-ban nâng cao</li>
+                        <li>Khuyến mãi đặc biệt</li>
+                    </ul>
+                    <button class="buy-btn">CHỌN GÓI</button>
+                </div>
+
+                <!-- 200K Package -->
+                <div class="package-card" onclick="selectPackage(200000, 25000, 'Platinum')">
+                    <div class="package-icon">⚡</div>
+                    <h3 class="package-title">Platinum</h3>
+                    <div class="package-price">200.000<span> VND</span></div>
+                    <div class="robux-amount">25.000 Robux</div>
+                    <ul class="package-features">
+                        <li>Thời gian chờ: 3 phút</li>
+                        <li>Chờ 7 ngày để mua tiếp</li>
+                        <li>+5.000 Robux bonus</li>
+                        <li>Quản lý riêng</li>
+                        <li>Bảo mật tối đa</li>
+                        <li>Giảm giá vĩnh viễn</li>
+                    </ul>
+                    <button class="buy-btn">CHỌN GÓI</button>
+                </div>
+
+                <!-- 500K Package -->
+                <div class="package-card" onclick="selectPackage(500000, 65000, 'Diamond')">
+                    <div class="package-icon">🚀</div>
+                    <h3 class="package-title">Diamond</h3>
+                    <div class="package-price">500.000<span> VND</span></div>
+                    <div class="robux-amount">65.000 Robux</div>
+                    <ul class="package-features">
+                        <li>Giao ngay lập tức</li>
+                        <li>Không cần chờ giữa các lần mua</li>
+                        <li>+15.000 Robux bonus</li>
+                        <li>Trợ lý cá nhân</li>
+                        <li>Bảo mật cao cấp</li>
+                        <li>Quyền lợi VIP độc quyền</li>
+                    </ul>
+                    <button class="buy-btn">CHỌN GÓI</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="order-section">
+        <div class="container">
+            <div class="order-container">
+                <div class="form-header">
+                    <h3>THANH TOÁN</h3>
+                    <p>Nhập thông tin để nhận Robux ngay lập tức</p>
+                </div>
+
+                <!-- Selected Package -->
+                <div id="selectedPackage" class="selected-package" style="display: none;">
+                    <h4>GÓI ĐÃ CHỌN</h4>
+                    <p style="font-size: 1.2rem;">🎮 <span id="selectedName"></span> • 💰 <span id="selectedPrice"></span> VND • 🎁 <span id="selectedRobux"></span> Robux</p>
+                </div>
+
+                <!-- Form -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-envelope"></i> GMAIL</label>
+                        <input type="email" class="form-input" id="gmail" placeholder="example@gmail.com" required>
+                        <small style="color: #888; font-size: 0.9rem;">Email phải được liên kết với Roblox</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-user"></i> ROBLOX USERNAME</label>
+                        <input type="text" class="form-input" id="robloxUsername" placeholder="Tên tài khoản Roblox" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-id-card"></i> CARD SERIAL</label>
+                        <input type="text" class="form-input" id="cardSerial" placeholder="Số seri thẻ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label"><i class="fas fa-key"></i> CARD PIN</label>
+                        <input type="password" class="form-input" id="cardPin" placeholder="Mã PIN thẻ" required>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <label class="form-label"><i class="fas fa-credit-card"></i> PHƯƠNG THỨC THANH TOÁN</label>
+                <div class="payment-methods">
+                    <div class="payment-method active" onclick="selectPayment('Zing')">
+                        <div class="method-icon">🎮</div>
+                        <div>Zing Card</div>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('Viettel')">
+                        <div class="method-icon">📱</div>
+                        <div>Viettel</div>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('MobiFone')">
+                        <div class="method-icon">📞</div>
+                        <div>MobiFone</div>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('Vinaphone')">
+                        <div class="method-icon">☎️</div>
+                        <div>Vinaphone</div>
+                    </div>
+                    <div class="payment-method" onclick="selectPayment('Gate')">
+                        <div class="method-icon">🎯</div>
+                        <div>Gate Card</div>
+                    </div>
+                </div>
+
+                <!-- Delivery Timer -->
+                <div class="delivery-timer">
+                    <h4><i class="fas fa-clock"></i> THỜI GIAN GIAO HÀNG</h4>
+                    <div class="timer-display" id="countdown">10:00</div>
+                    <p>Robux sẽ tự động vào tài khoản khi hết thời gian</p>
+                </div>
+
+                <!-- Warning -->
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>QUAN TRỌNG:</strong> Để tránh bị ban tài khoản, vui lòng chờ 1-2 tháng giữa các lần mua. Vi phạm có thể dẫn đến ban vĩnh viễn.
+                </div>
+
+                <button class="submit-btn" onclick="processPayment()">
+                    <i class="fas fa-bolt"></i> XÁC NHẬN THANH TOÁN
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">ROBUXVIP</div>
+                    <p style="color: rgba(255,255,255,0.7);">
+                        Shop Robux VIP - Giao dịch nhanh chóng, an toàn và tự động.
+                    </p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liên kết</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Gói dịch vụ</a></li>
+                        <li><a href="#">Hướng dẫn</a></li>
+                        <li><a href="#">Hỗ trợ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Chính sách</h4>
+                    <ul>
+                        <li><a href="#">Điều khoản</a></li>
+                        <li><a href="#">Bảo mật</a></li>
+                        <li><a href="#">Hoàn tiền</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liên hệ</h4>
+                    <ul>
+                        <li><i class="fab fa-telegram"></i> Telegram: @robuxvip</li>
+                        <li><i class="fas fa-envelope"></i> Email: support@robuxvip.com</li>
+                        <li><i class="fas fa-clock"></i> Support 24/7</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2024 Robux VIP Shop. Tất cả quyền được bảo lưu.<br>
+                Không liên kết với Roblox Corporation.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon" style="color: #00D4AA;">✅</div>
+            <h2 class="modal-title">THÀNH CÔNG!</h2>
+            <div class="modal-message">
+                <p>Thanh toán của bạn đã được xử lý!</p>
+                <p><strong id="deliveryAmount">0</strong> Robux sẽ được giao trong <strong id="deliveryTime">10</strong> phút.</p>
+                <p>Vui lòng giữ đăng nhập email và tài khoản Roblox.</p>
+                <p style="color: #FFD700; margin-top: 15px;">
+                    ⚠️ Chờ 1-2 tháng trước khi mua tiếp!
+                </p>
+            </div>
+            <button class="buy-btn" onclick="closeModal()">ĐÓNG</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content">
+            <div class="modal-icon" style="color: #FF4757;">❌</div>
+            <h2 class="modal-title">LỖI</h2>
+            <div class="modal-message" id="errorMessage">
+                Thông tin thẻ không hợp lệ.
+            </div>
+            <button class="buy-btn" onclick="closeModal()">THỬ LẠI</button>
+        </div>
+    </div>
+
+    <script>
+        // Shop System
+        let selectedPackage = null;
+        let paymentMethod = 'Zing';
+        let countdownTime = 600;
+        let countdownInterval = null;
+
+        // Package data
+        const packages = {
+            20000: { name: 'Basic', robux: 2000, time: 600, cooldown: 30 },
+            50000: { name: 'Silver', robux: 5500, time: 480, cooldown: 21 },
+            100000: { name: 'Gold', robux: 12000, time: 300, cooldown: 14 },
+            200000: { name: 'Platinum', robux: 25000, time: 180, cooldown: 7 },
+            500000: { name: 'Diamond', robux: 65000, time: 60, cooldown: 0 }
+        };
+
+        // Select package
+        function selectPackage(price, robux, name) {
+            selectedPackage = { price, robux, name };
+            
+            // Update display
+            document.getElementById('selectedPackage').style.display = 'block';
+            document.getElementById('selectedName').textContent = name;
+            document.getElementById('selectedPrice').textContent = price.toLocaleString();
+            document.getElementById('selectedRobux').textContent = robux.toLocaleString();
+            
+            // Update timer
+            countdownTime = packages[price].time;
+            updateCountdown();
+            
+            // Scroll to form
+            document.querySelector('.order-section').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Show notification
+            showNotification(`🎯 Đã chọn: ${name} - ${robux.toLocaleString()} Robux`);
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            paymentMethod = method;
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            showNotification(`💳 Phương thức: ${method}`);
+        }
+
+        // Update countdown
+        function updateCountdown() {
+            const minutes = Math.floor(countdownTime / 60);
+            const seconds = countdownTime % 60;
+            document.getElementById('countdown').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // Start countdown
+        function startCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            
+            countdownInterval = setInterval(() => {
+                if (countdownTime > 0) {
+                    countdownTime--;
+                    updateCountdown();
+                } else {
+                    clearInterval(countdownInterval);
+                    showNotification('🎉 Robux đã được giao!');
+                    
+                    // Mark transaction as delivered
+                    const transactions = JSON.parse(localStorage.getItem('robuxTransactions') || '[]');
+                    if (transactions.length > 0) {
+                        transactions[transactions.length - 1].delivered = true;
+                        localStorage.setItem('robuxTransactions', JSON.stringify(transactions));
+                    }
+                }
+            }, 1000);
+        }
+
+        // Process payment
+        function processPayment() {
+            const gmail = document.getElementById('gmail').value.trim();
+            const robloxUsername = document.getElementById('robloxUsername').value.trim();
+            const cardSerial = document.getElementById('cardSerial').value.trim();
+            const cardPin = document.getElementById('cardPin').value.trim();
+
+            // Validation
+            if (!selectedPackage) {
+                showError('Vui lòng chọn gói trước!');
+                return;
+            }
+
+            if (!gmail.includes('@gmail.com')) {
+                showError('Vui lòng nhập đúng Gmail!');
+                return;
+            }
+
+            if (!robloxUsername) {
+                showError('Vui lòng nhập tên Roblox!');
+                return;
+            }
+
+            if (cardSerial.length < 10) {
+                showError('Số seri thẻ không hợp lệ!');
+                return;
+            }
+
+            if (cardPin.length < 10) {
+                showError('Mã PIN không hợp lệ!');
+                return;
+            }
+
+            // Check cooldown
+            const transactions = JSON.parse(localStorage.getItem('robuxTransactions') || '[]');
+            if (transactions.length > 0) {
+                const lastTransaction = transactions[transactions.length - 1];
+                const lastDate = new Date(lastTransaction.timestamp);
+                const now = new Date();
+                const daysSince = Math.floor((now - lastDate) / (1000 * 60 * 60 * 24));
+                const cooldownDays = packages[selectedPackage.price]?.cooldown || 30;
+                
+                if (daysSince < cooldownDays) {
+                    showError(`⏳ Vui lòng chờ thêm ${cooldownDays - daysSince} ngày nữa để mua tiếp!`);
+                    return;
+                }
+            }
+
+            // Simulate processing
+            setTimeout(() => {
+                // Save transaction
+                const transaction = {
+                    package: selectedPackage,
+                    gmail: gmail,
+                    robloxUsername: robloxUsername,
+                    method: paymentMethod,
+                    timestamp: new Date().toISOString(),
+                    card: { serial: cardSerial.substring(0, 6) + '****', last4: cardPin.slice(-4) },
+                    delivered: false
+                };
+                
+                saveTransaction(transaction);
+                
+                // Update success modal
+                document.getElementById('deliveryAmount').textContent = 
+                    selectedPackage.robux.toLocaleString();
+                document.getElementById('deliveryTime').textContent = 
+                    Math.floor(countdownTime / 60);
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+                
+                // Start countdown
+                startCountdown();
+                
+                // Clear form
+                document.getElementById('cardSerial').value = '';
+                document.getElementById('cardPin').value = '';
+                
+            }, 2000);
+        }
+
+        // Save transaction
+        function saveTransaction(data) {
+            const transactions = JSON.parse(localStorage.getItem('robuxTransactions') || '[]');
+            transactions.push(data);
+            localStorage.setItem('robuxTransactions', JSON.stringify(transactions));
+        }
+
+        // Show error
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            document.getElementById('errorModal').style.display = 'flex';
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Create notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: slideIn 0.3s;
+                box-shadow: var(--shadow);
+                font-weight: 500;
+            `;
+            notification.innerHTML = `<i class="fas fa-bell"></i> ${message}`;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100px); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            document.getElementById('errorModal').style.display = 'none';
+        }
+
+        // Scroll to packages
+        function scrollToPackages() {
+            document.getElementById('packages').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCountdown();
+            
+            // Check for recent transactions
+            const transactions = JSON.parse(localStorage.getItem('robuxTransactions') || '[]');
+            if (transactions.length > 0) {
+                const last = transactions[transactions.length - 1];
+                const lastDate = new Date(last.timestamp);
+                const now = new Date();
+                const days = Math.floor((now - lastDate) / (1000 * 60 * 60 * 24));
+                
+                if (days < 30) {
+                    showNotification(`⏳ Lần mua trước: ${days} ngày trước. Vui lòng đợi thêm ${30 - days} ngày nữa.`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
